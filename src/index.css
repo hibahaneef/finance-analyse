@@ -1,0 +1,455 @@
+:root {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Palette - Brown & Earth */
+  --color-bg: #FDFBF7;
+  /* Warm Paper */
+  --color-surface: #FFFFFF;
+  --color-text-main: #4A3E38;
+  /* Dark Walnut */
+  --color-text-muted: #9C8E87;
+  /* Taupe */
+
+  --color-income: #607D3B;
+  /* Olive */
+  --color-income-bg: #F1F6EC;
+
+  --color-expense: #BF5E5A;
+  /* Soft Terracotta */
+  --color-expense-bg: #FCF4F4;
+
+  --color-primary-bg: #5D4037;
+  /* Coffee Bean */
+  --color-primary-text: #FDFBF7;
+
+  /* Spacing */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+
+  /* Borders */
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-float: 0 10px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --shadow-card: 0 2px 8px -2px rgb(0 0 0 / 0.05);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #E6E4DD;
+  /* Darker earth tone to frame the app */
+  color: var(--color-text-main);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+#root {
+  width: 100%;
+  max-width: 420px;
+  height: 85vh;
+  max-height: 850px;
+  min-height: 600px;
+  margin: 0 auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg);
+  border-radius: 2.5rem;
+  box-shadow:
+    0 25px 50px -12px rgba(60, 50, 40, 0.15),
+    0 0 0 1px rgba(60, 50, 40, 0.05);
+  overflow: hidden;
+  /* Clips the header and corners */
+}
+
+/* Layout */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(244, 246, 248, 0.95);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  padding: var(--spacing-xl) var(--spacing-md) var(--spacing-md);
+  display: flex;
+  justify-content: center;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.02);
+}
+
+.main-content {
+  flex: 1;
+  padding: var(--spacing-md);
+  padding-bottom: 8rem;
+  width: 100%;
+  overflow-y: auto;
+  /* Scroll inside the box */
+  -webkit-overflow-scrolling: touch;
+}
+
+.section-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: var(--spacing-md);
+  color: var(--color-text-main);
+}
+
+/* Components: Balance */
+.balance-container {
+  text-align: center;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.balance-label {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  margin-bottom: var(--spacing-xs);
+  font-weight: 500;
+}
+
+.balance-amount {
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: -0.05rem;
+  color: var(--color-text-main);
+  line-height: 1;
+}
+
+/* Components: Transaction List */
+.transaction-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.transaction-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-md);
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s;
+}
+
+.transaction-item:hover {
+  transform: translateY(-1px);
+}
+
+.t-left {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.t-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.t-icon.income {
+  background-color: var(--color-income-bg);
+  color: var(--color-income);
+}
+
+.t-icon.expense {
+  background-color: var(--color-expense-bg);
+  color: var(--color-expense);
+}
+
+.t-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.t-note {
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.t-date {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.t-amount {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.t-amount.income {
+  color: var(--color-income);
+}
+
+/* Expense amount can stay dark or be red. Dark is calmer. */
+.t-amount.expense {
+  color: var(--color-text-main);
+}
+
+.empty-state {
+  text-align: center;
+  padding: var(--spacing-xl);
+  color: var(--color-text-muted);
+  opacity: 0.6;
+}
+
+/* Components: FAB */
+.fab-container {
+  position: absolute;
+  bottom: 2rem;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.fab {
+  pointer-events: auto;
+  background: var(--color-primary-bg);
+  color: var(--color-primary-text);
+  width: 4rem;
+  height: 4rem;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-float);
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.fab:hover {
+  transform: scale(1.05);
+  background: black;
+}
+
+/* Components: Modal */
+.modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+  /* Bottom sheet on mobile default */
+  justify-content: center;
+  animation: fadeIn 0.3s;
+}
+
+@media (min-width: 480px) {
+  .modal-overlay {
+    align-items: center;
+  }
+}
+
+.modal-content {
+  background: var(--color-surface);
+  width: 100%;
+  max-width: 440px;
+  padding: var(--spacing-xl);
+  border-top-left-radius: 1.5rem;
+  border-top-right-radius: 1.5rem;
+  box-shadow: var(--shadow-float);
+  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 480px) {
+  .modal-content {
+    border-radius: 1.5rem;
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.close-btn {
+  background: #F1ECE7;
+  border: none;
+  border-radius: 50%;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #5C4B43;
+}
+
+/* Form */
+.form-group {
+  margin-bottom: var(--spacing-lg);
+}
+
+.label-text {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 0.5rem;
+}
+
+/* Type Toggle */
+.type-toggle {
+  background: #F1ECE7;
+  padding: 0.25rem;
+  border-radius: var(--radius-lg);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem;
+}
+
+.toggle-btn {
+  padding: 0.75rem;
+  border: none;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.toggle-btn.active.income {
+  background: var(--color-surface);
+  color: var(--color-income);
+  box-shadow: var(--shadow-sm);
+}
+
+.toggle-btn.active.expense {
+  background: var(--color-surface);
+  color: var(--color-expense);
+  box-shadow: var(--shadow-sm);
+}
+
+.input-amount {
+  width: 100%;
+  font-size: 2.5rem;
+  font-weight: 700;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--color-text-main);
+  padding: 0;
+}
+
+.input-amount::placeholder {
+  color: #C8BDB6;
+}
+
+.input-std {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #DFD5CE;
+  border-radius: var(--radius-lg);
+  font-size: 1rem;
+  font-family: inherit;
+  background: #FAF8F5;
+}
+
+.btn-save {
+  width: 100%;
+  padding: 1rem;
+  border: none;
+  border-radius: var(--radius-lg);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn-save:disabled {
+  opacity: 0.5;
+}
+
+.btn-save.income {
+  background: var(--color-income-bg);
+  color: var(--color-income);
+}
+
+.btn-save.expense {
+  background: var(--color-expense-bg);
+  color: var(--color-expense);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Components: FAB - Split */
+.fab-split {
+  flex: 1;
+  border: none;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  color: white;
+  pointer-events: auto;
+  /* Re-enable pointer events inside the container */
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+.fab-split:active {
+  transform: scale(0.98);
+}
+
+.fab-split.income {
+  background-color: var(--color-income);
+}
+
+.fab-split.expense {
+  background-color: var(--color-expense);
+}
