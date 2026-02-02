@@ -7,6 +7,7 @@ create table transactions (
   created_at timestamp with time zone default timezone('utc'::text, now()) not null,
   amount numeric not null,
   type text not null check (type in ('income', 'expense')),
+  category text default 'Others',
   date timestamp with time zone not null,
   note text
 );

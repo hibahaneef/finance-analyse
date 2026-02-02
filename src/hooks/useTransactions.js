@@ -51,6 +51,7 @@ export function useTransactions() {
         {
           amount: transaction.amount,
           type: transaction.type,
+          category: transaction.category,
           date: transaction.date,
           note: transaction.note
         }
@@ -89,10 +90,30 @@ export function useTransactions() {
     return acc - amount;
   }, 0);
 
+  const resetTransactions = async () => {
+    if (!window.confirm('Are you sure you want to clear all transactions? This cannot be undone.')) {
+      return;
+    }
+
+    const oldList = [...transactions];
+    setTransactions([]);
+
+    const { error } = await supabase
+      .from('transactions')
+      .delete()
+      .not('id', 'is', null);
+
+    if (error) {
+      console.error('Error resetting transactions:', error);
+      setTransactions(oldList);
+    }
+  };
+
   return {
     transactions,
     addTransaction,
     deleteTransaction,
+    resetTransactions,
     balance,
     currency,
     setCurrency,

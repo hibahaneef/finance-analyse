@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import { Plus, Settings } from 'lucide-react';
+import { Plus, Settings, Trash2 } from 'lucide-react';
 import { useTransactions } from './hooks/useTransactions';
 import { Balance } from './components/Balance';
 import { TransactionList } from './components/TransactionList';
 import { AddTransaction } from './components/AddTransaction';
 
 function App() {
-  const { transactions, balance, addTransaction, currency, setCurrency } = useTransactions();
+  const { transactions, balance, addTransaction, deleteTransaction, resetTransactions, currency, setCurrency } = useTransactions();
   const [isAdding, setIsAdding] = useState(false);
   const [addType, setAddType] = useState('expense');
   const [showCurrencyOptions, setShowCurrencyOptions] = useState(false);
@@ -19,7 +19,7 @@ function App() {
   return (
     <>
       <header className="app-header" style={{ position: 'sticky', top: 0, zIndex: 30 }}>
-        <div style={{ position: 'absolute', right: '1rem', top: '1.5rem' }}>
+        <div style={{ position: 'absolute', right: '1rem', top: '1.5rem', display: 'flex', gap: '0.5rem' }}>
           <button
             onClick={toggleCurrency}
             style={{
@@ -35,7 +35,7 @@ function App() {
               gap: '0.25rem'
             }}
           >
-            Switch to {currency === 'USD' ? 'INR' : 'USD'}
+            {currency}
           </button>
         </div>
 
@@ -43,11 +43,33 @@ function App() {
       </header>
 
       <main className="main-content">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <h2 className="section-title">Recent Activity</h2>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 'var(--spacing-md)' }}>
+          <h2 className="section-title" style={{ margin: 0 }}>Recent Activity</h2>
+          <button
+            onClick={resetTransactions}
+            disabled={transactions.length === 0}
+            style={{
+              background: 'transparent',
+              border: 'none',
+              color: 'var(--color-expense)',
+              fontSize: '0.75rem',
+              fontWeight: 600,
+              cursor: transactions.length === 0 ? 'default' : 'pointer',
+              padding: '0.25rem 0.5rem',
+              borderRadius: '0.5rem',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.25rem',
+              transition: 'opacity 0.2s',
+              opacity: transactions.length === 0 ? 0.3 : 1,
+            }}
+          >
+            <Trash2 size={12} />
+            Clear All
+          </button>
         </div>
 
-        <TransactionList transactions={transactions} currency={currency} />
+        <TransactionList transactions={transactions} currency={currency} onDelete={deleteTransaction} />
       </main>
 
       <div className="fab-container" style={{ gap: '1rem', padding: '0 1.5rem 2rem' }}>
@@ -70,13 +92,15 @@ function App() {
         </button>
       </div>
 
-      {isAdding && (
-        <AddTransaction
-          onClose={() => setIsAdding(false)}
-          onAdd={addTransaction}
-          initialType={addType}
-        />
-      )}
+      {
+        isAdding && (
+          <AddTransaction
+            onClose={() => setIsAdding(false)}
+            onAdd={addTransaction}
+            initialType={addType}
+          />
+        )
+      }
     </>
   );
 }
